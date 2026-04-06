@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Fauzan — Surveyor & Geospatial Engineer</title>
+<meta name="description" content="Ahmad Fauzan — Surveyor Ahli Pemetaan at BIG, Geodesi ITB. Geospatial Engineer, Python Developer, GIS Specialist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Cabinet+Grotesk:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@0.344.0/dist/umd/lucide.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        serif:  ['Cormorant Garamond','Georgia','serif'],
+        sans:   ['Cabinet Grotesk','system-ui','sans-serif'],
+      },
+      colors: {
+        ink:    '#0a0b10',
+        ink2:   '#12131a',
+        ink3:   '#1c1d26',
+        teal:   { DEFAULT:'#2dd4bf', dark:'#0d9488', dim:'#2dd4bf22' },
+        sand:   '#e8e0d0',
+        muted:  '#6b7280',
+        faint:  '#ffffff08',
+      },
+      keyframes: {
+        fadeUp:  { '0%':{ opacity:0, transform:'translateY(28px)' }, '100%':{ opacity:1, transform:'translateY(0)' } },
+        fadeIn:  { '0%':{ opacity:0 }, '100%':{ opacity:1 } },
+        slide:   { '0%':{ transform:'translateX(-100%)' }, '100%':{ transform:'translateX(0)' } },
+        blink:   { '0%,100%':{ opacity:1 }, '50%':{ opacity:0 } },
+        gridPan: { '0%':{ backgroundPosition:'0 0' }, '100%':{ backgroundPosition:'60px 60px' } },
+        float:   { '0%,100%':{ transform:'translateY(0px)' }, '50%':{ transform:'translateY(-8px)' } },
+      },
+      animation: {
+        'fade-up':  'fadeUp .7s cubic-bezier(.16,1,.3,1) both',
+        'fade-in':  'fadeIn .5s ease both',
+        'blink':    'blink 1s step-end infinite',
+        'grid-pan': 'gridPan 8s linear infinite',
+        'float':    'float 4s ease-in-out infinite',
+      }
+    }
+  }
+}
+</script>
+<style>
+  *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #0a0b10;
+    color: #e8e0d0;
+    font-family: 'Cabinet Grotesk', system-ui, sans-serif;
+    overflow-x: hidden;
+    cursor: default;
+  }
+  ::-webkit-scrollbar { width: 3px; }
+  ::-webkit-scrollbar-track { background: #0a0b10; }
+  ::-webkit-scrollbar-thumb { background: #2dd4bf44; border-radius: 99px; }
+  ::selection { background: #2dd4bf33; color: #2dd4bf; }
+
+  /* Grid background */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(45,212,191,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,212,191,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPan 12s linear infinite;
+  }
+
+  /* Reveal on scroll */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: .1s; }
+  .reveal-delay-2 { transition-delay: .2s; }
+  .reveal-delay-3 { transition-delay: .3s; }
+  .reveal-delay-4 { transition-delay: .4s; }
+
+  /* Nav */
+  .nav-link { position: relative; }
+  .nav-link::after {
+    content: ''; position: absolute; bottom: -2px; left: 0;
+    width: 0; height: 1px; background: #2dd4bf;
+    transition: width .3s ease;
+  }
+  .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+  /* Section label */
+  .sec-label {
+    font-size: .65rem; letter-spacing: .2em; text-transform: uppercase;
+    color: #2dd4bf; font-family: 'Cabinet Grotesk', sans-serif;
+    font-weight: 500;
+  }
+
+  /* Skill tag */
+  .skill-tag {
+    border: 1px solid #ffffff0f; background: #ffffff06;
+    padding: .35rem .85rem; border-radius: 99px;
+    font-size: .8rem; color: #9ca3af; font-weight: 400;
+    transition: all .2s;
+  }
+  .skill-tag:hover { border-color: #2dd4bf44; color: #2dd4bf; background: #2dd4bf0a; }
+
+  /* App card */
+  .app-card {
+    border: 1px solid #ffffff0a;
+    background: linear-gradient(135deg, #12131a 0%, #0f1018 100%);
+    border-radius: 1.25rem; overflow: hidden;
+    transition: all .35s cubic-bezier(.16,1,.3,1);
+    text-decoration: none;
+  }
+  .app-card:hover {
+    border-color: #2dd4bf22;
+    transform: translateY(-4px);
+    box-shadow: 0 24px 48px rgba(0,0,0,.4), 0 0 0 1px #2dd4bf18;
+  }
+  .app-card:hover .app-arrow { transform: translate(3px,-3px); color: #2dd4bf; }
+  .app-arrow { transition: transform .3s ease, color .3s ease; }
+
+  /* Timeline */
+  .timeline-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #2dd4bf; flex-shrink: 0;
+    box-shadow: 0 0 12px #2dd4bf66;
+    margin-top: 5px;
+  }
+  .timeline-line {
+    width: 1px; background: linear-gradient(to bottom, #2dd4bf44, transparent);
+    flex-shrink: 0;
+  }
+
+  /* Gradient text */
+  .grad-text {
+    background: linear-gradient(135deg, #e8e0d0 0%, #2dd4bf 60%, #2dd4bf 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Decorative line */
+  .deco-line {
+    height: 1px;
+    background: linear-gradient(to right, transparent, #2dd4bf44, transparent);
+  }
+
+  /* Contact link */
+  .contact-link {
+    display: flex; align-items: center; gap: .6rem;
+    padding: .75rem 1.25rem; border-radius: .75rem;
+    border: 1px solid #ffffff0a; background: #ffffff06;
+    color: #9ca3af; font-size: .85rem; text-decoration: none;
+    transition: all .25s;
+  }
+  .contact-link:hover {
+    border-color: #2dd4bf33; background: #2dd4bf0a; color: #2dd4bf;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+    opacity: .025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 120px 120px;
+  }
+
+  @media (max-width: 768px) {
+    .hero-name { font-size: clamp(2.8rem, 12vw, 5rem) !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 py-5"
+  style="background:linear-gradient(to bottom,rgba(10,11,16,.95),transparent);backdrop-filter:blur(12px)">
+  <a href="#hero" class="font-serif text-lg text-sand font-semibold tracking-wide">AF.</a>
+  <div class="hidden md:flex items-center gap-8">
+    <a href="#tentang"   class="nav-link text-sm text-muted hover:text-sand transition-colors">Tentang</a>
+    <a href="#keahlian"  class="nav-link text-sm text-muted hover:text-sand transition-colors">Keahlian</a>
+    <a href="#pengalaman"class="nav-link text-sm text-muted hover:text-sand transition-colors">Pengalaman</a>
+    <a href="#aplikasi"  class="nav-link text-sm text-muted hover:text-sand transition-colors">Aplikasi</a>
+    <a href="#kontak"    class="nav-link text-sm text-muted hover:text-sand transition-colors">Kontak</a>
+  </div>
+  <a href="#kontak"
+    class="hidden md:flex items-center gap-2 text-xs font-semibold text-teal border border-teal/30 px-4 py-2 rounded-lg hover:bg-teal/10 transition-all">
+    <i data-lucide="mail" class="w-3.5 h-3.5"></i> Hubungi
+  </a>
+  <button id="menu-btn" class="md:hidden text-muted hover:text-sand transition-colors">
+    <i data-lucide="menu" class="w-5 h-5"></i>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu" class="fixed inset-0 z-40 bg-ink/98 backdrop-blur-xl flex flex-col items-center justify-center gap-8 hidden">
+  <button id="menu-close" class="absolute top-5 right-6 text-muted hover:text-sand"><i data-lucide="x" class="w-6 h-6"></i></button>
+  <a href="#tentang"    onclick="closeMobileMenu()" class="font-serif text-3xl text-sand hover:text-teal transition-colors">Tentang</a>
+  <a href="#keahlian"   onclick="closeMobileMenu()" class="font-serif text-3xl text-sand hover:text-teal transition-colors">Keahlian</a>
+  <a href="#pengalaman" onclick="closeMobileMenu()" class="font-serif text-3xl text-sand hover:text-teal transition-colors">Pengalaman</a>
+  <a href="#aplikasi"   onclick="closeMobileMenu()" class="font-serif text-3xl text-sand hover:text-teal transition-colors">Aplikasi</a>
+  <a href="#kontak"     onclick="closeMobileMenu()" class="font-serif text-3xl text-sand hover:text-teal transition-colors">Kontak</a>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="relative min-h-screen flex flex-col justify-center overflow-hidden">
+  <!-- Grid BG -->
+  <div class="absolute inset-0 grid-bg opacity-60 pointer-events-none"></div>
+  <!-- Glow -->
+  <div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full pointer-events-none"
+    style="background:radial-gradient(circle, rgba(45,212,191,.08) 0%, transparent 70%)"></div>
+  <!-- Coordinate decorations -->
+  <div class="absolute top-24 right-12 text-teal/20 font-mono text-xs hidden lg:block">
+    <div>106°49'E</div><div>6°12'S</div>
+  </div>
+  <div class="absolute bottom-16 left-12 text-teal/15 font-mono text-xs hidden lg:block">BIG · Jakarta Selatan</div>
+
+  <div class="relative max-w-6xl mx-auto px-6 md:px-12 pt-28 pb-16 w-full">
+    <div class="mb-6 animate-fade-in">
+      <span class="sec-label inline-flex items-center gap-2">
+        <span class="w-8 h-px bg-teal inline-block"></span>
+        Surveyor Ahli Pemetaan Pertama
+      </span>
+    </div>
+
+    <h1 class="hero-name font-serif font-semibold leading-none mb-6 animate-fade-up"
+      style="font-size:clamp(3.5rem,8vw,7rem);letter-spacing:-.02em">
+      Ahmad<br>
+      <span class="grad-text">Fauzan.</span>
+    </h1>
+
+    <p class="max-w-xl text-muted text-lg leading-relaxed mb-10 animate-fade-up" style="animation-delay:.1s">
+      Geodesi &amp; Geomatika, Institut Teknologi Bandung.
+      Bekerja di Badan Informasi Geospasial membangun
+      infrastruktur data geospasial nasional Indonesia.
+    </p>
+
+    <div class="flex flex-wrap gap-4 animate-fade-up" style="animation-delay:.2s">
+      <a href="#aplikasi"
+        class="flex items-center gap-2.5 bg-teal text-ink font-semibold px-6 py-3 rounded-xl text-sm hover:bg-teal/90 active:scale-95 transition-all shadow-lg shadow-teal/20">
+        <i data-lucide="grid-2x2" class="w-4 h-4"></i> Lihat Aplikasi
+      </a>
+      <a href="#tentang"
+        class="flex items-center gap-2.5 border border-white/10 text-sand font-medium px-6 py-3 rounded-xl text-sm hover:bg-white/5 transition-all">
+        Tentang Saya <i data-lucide="arrow-down" class="w-4 h-4"></i>
+      </a>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="mt-16 pt-10 border-t border-white/5 grid grid-cols-2 md:grid-cols-4 gap-6 animate-fade-up" style="animation-delay:.3s">
+      <div>
+        <div class="font-serif text-3xl text-sand font-semibold">S2</div>
+        <div class="text-muted text-sm mt-1">Fast-track ITB 2023</div>
+      </div>
+      <div>
+        <div class="font-serif text-3xl text-sand font-semibold">4+</div>
+        <div class="text-muted text-sm mt-1">Tahun di Geospasial</div>
+      </div>
+      <div>
+        <div class="font-serif text-3xl text-sand font-semibold">BIG</div>
+        <div class="text-muted text-sm mt-1">CPNS Aktif 2024</div>
+      </div>
+      <div>
+        <div class="font-serif text-3xl text-sand font-semibold">4</div>
+        <div class="text-muted text-sm mt-1">Web App Dibangun</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30 animate-float">
+    <span class="text-xs tracking-widest uppercase font-sans text-sand">Scroll</span>
+    <i data-lucide="chevrons-down" class="w-4 h-4 text-sand"></i>
+  </div>
+</section>
+
+<div class="deco-line max-w-6xl mx-auto"></div>
+
+<!-- TENTANG -->
+<section id="tentang" class="max-w-6xl mx-auto px-6 md:px-12 py-24">
+  <div class="grid md:grid-cols-2 gap-16 items-start">
+    <div>
+      <div class="sec-label mb-4 reveal">Tentang Saya</div>
+      <h2 class="font-serif text-4xl md:text-5xl text-sand font-semibold leading-tight mb-6 reveal reveal-delay-1"
+        style="letter-spacing:-.02em">
+        Memetakan dunia,<br>
+        <em class="text-teal font-light">satu data sekaligus.</em>
+      </h2>
+      <div class="space-y-4 text-muted leading-relaxed reveal reveal-delay-2">
+        <p>Lahir dan besar di Bangka Belitung, saya menempuh pendidikan di SMAN 6 Palembang sebelum melanjutkan ke Program Studi Geodesi &amp; Geomatika di Institut Teknologi Bandung, menyelesaikan S1 pada 2022 dan S2 fast-track pada 2023.</p>
+        <p>Saat ini bertugas sebagai <strong class="text-sand">Surveyor Ahli Pemetaan Pertama (CPNS)</strong> di Badan Informasi Geospasial (BIG), lembaga pemerintah yang bertanggung jawab atas infrastruktur data geospasial nasional Indonesia.</p>
+        <p>Di luar pekerjaan utama, saya aktif mengembangkan skill Python, GIS, dan data engineering untuk keperluan freelance. Suami dari Venska, ayah dari dua putri kembar, Shafiyyah &amp; Athiyyah.</p>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-3">
+      <!-- Info card -->
+      <div class="border border-white/8 bg-ink2 rounded-2xl p-6 space-y-5">
+        <div class="sec-label mb-2">Detail</div>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="w-9 h-9 rounded-lg bg-teal/10 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="building-2" class="w-4 h-4 text-teal"></i>
+            </div>
+            <div>
+              <div class="text-sand text-sm font-medium">Badan Informasi Geospasial</div>
+              <div class="text-muted text-xs mt-0.5">CPNS — Surveyor Ahli Pemetaan Pertama</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-9 h-9 rounded-lg bg-teal/10 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="graduation-cap" class="w-4 h-4 text-teal"></i>
+            </div>
+            <div>
+              <div class="text-sand text-sm font-medium">Institut Teknologi Bandung</div>
+              <div class="text-muted text-xs mt-0.5">Geodesi &amp; Geomatika · S1 2022 · S2 2023</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-9 h-9 rounded-lg bg-teal/10 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="map-pin" class="w-4 h-4 text-teal"></i>
+            </div>
+            <div>
+              <div class="text-sand text-sm font-medium">Jakarta Selatan, Indonesia</div>
+              <div class="text-muted text-xs mt-0.5">Asal: Bangka Belitung</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-9 h-9 rounded-lg bg-teal/10 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="heart" class="w-4 h-4 text-teal"></i>
+            </div>
+            <div>
+              <div class="text-sand text-sm font-medium">Keluarga</div>
+              <div class="text-muted text-xs mt-0.5">Suami Venska · Ayah Shafiyyah &amp; Athiyyah</div>
+            </div>
+          </div>
+        </div>
+        <div class="pt-2 border-t border-white/5">
+          <div class="text-xs text-muted flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></div>
+            Tersedia untuk project freelance GIS
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line max-w-6xl mx-auto"></div>
+
+<!-- KEAHLIAN -->
+<section id="keahlian" class="max-w-6xl mx-auto px-6 md:px-12 py-24">
+  <div class="sec-label mb-4 reveal">Keahlian</div>
+  <h2 class="font-serif text-4xl md:text-5xl text-sand font-semibold mb-12 reveal reveal-delay-1" style="letter-spacing:-.02em">
+    Stack &amp; Tools
+  </h2>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    <!-- GIS -->
+    <div class="reveal border border-white/8 bg-ink2 rounded-2xl p-6 hover:border-teal/20 transition-colors">
+      <div class="w-10 h-10 rounded-xl bg-teal/10 flex items-center justify-center mb-4">
+        <i data-lucide="globe" class="w-5 h-5 text-teal"></i>
+      </div>
+      <div class="text-sand font-semibold mb-1">GIS & Pemetaan</div>
+      <div class="text-muted text-xs mb-4 leading-relaxed">Analisis spasial, digitasi, proyeksi, dan pengolahan data geospasial skala nasional.</div>
+      <div class="flex flex-wrap gap-2">
+        <span class="skill-tag">QGIS</span>
+        <span class="skill-tag">ArcGIS</span>
+        <span class="skill-tag">PostGIS</span>
+        <span class="skill-tag">GDAL</span>
+        <span class="skill-tag">GeoPandas</span>
+        <span class="skill-tag">Folium</span>
+      </div>
+    </div>
+
+    <!-- Programming -->
+    <div class="reveal reveal-delay-1 border border-white/8 bg-ink2 rounded-2xl p-6 hover:border-teal/20 transition-colors">
+      <div class="w-10 h-10 rounded-xl bg-teal/10 flex items-center justify-center mb-4">
+        <i data-lucide="code-2" class="w-5 h-5 text-teal"></i>
+      </div>
+      <div class="text-sand font-semibold mb-1">Programming</div>
+      <div class="text-muted text-xs mb-4 leading-relaxed">Automasi proses GIS, data pipeline, web scraping, dan pengembangan tools internal.</div>
+      <div class="flex flex-wrap gap-2">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">PyQGIS</span>
+        <span class="skill-tag">ArcPy</span>
+      </div>
+    </div>
+
+    <!-- Tools -->
+    <div class="reveal reveal-delay-2 border border-white/8 bg-ink2 rounded-2xl p-6 hover:border-teal/20 transition-colors">
+      <div class="w-10 h-10 rounded-xl bg-teal/10 flex items-center justify-center mb-4">
+        <i data-lucide="wrench" class="w-5 h-5 text-teal"></i>
+      </div>
+      <div class="text-sand font-semibold mb-1">Dev Tools</div>
+      <div class="text-muted text-xs mb-4 leading-relaxed">Workflow modern pengembangan software — dari version control hingga deployment dan monitoring.</div>
+      <div class="flex flex-wrap gap-2">
+        <span class="skill-tag">Git / GitHub</span>
+        <span class="skill-tag">VS Code</span>
+        <span class="skill-tag">Jupyter</span>
+        <span class="skill-tag">Apps Script</span>
+        <span class="skill-tag">Telegram Bot</span>
+        <span class="skill-tag">Turso</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="deco-line max-w-6xl mx-auto"></div>
+
+<!-- PENGALAMAN -->
+<section id="pengalaman" class="max-w-6xl mx-auto px-6 md:px-12 py-24">
+  <div class="sec-label mb-4 reveal">Perjalanan</div>
+  <h2 class="font-serif text-4xl md:text-5xl text-sand font-semibold mb-12 reveal reveal-delay-1" style="letter-spacing:-.02em">
+    Pendidikan &amp;<br>Pengalaman
+  </h2>
+
+  <div class="space-y-0 max-w-2xl">
+
+    <!-- BIG -->
+    <div class="flex gap-5 reveal">
+      <div class="flex flex-col items-center pt-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-line flex-1 mt-2"></div>
+      </div>
+      <div class="pb-10">
+        <div class="flex flex-wrap items-center gap-3 mb-1">
+          <div class="text-sand font-semibold">Badan Informasi Geospasial (BIG)</div>
+          <span class="text-xs bg-teal/10 text-teal px-2 py-0.5 rounded-full">Saat ini</span>
+        </div>
+        <div class="text-teal text-sm mb-2">Surveyor Ahli Pemetaan Pertama · CPNS</div>
+        <div class="text-muted text-sm leading-relaxed">
+          Bertanggung jawab atas survey dan pemetaan dalam lingkup infrastruktur data geospasial nasional. Mengembangkan toolbox Python (ArcPy & PyQGIS) untuk automasi kode IDNR (ID Nama Rupabumi) dan proses digitasi skala besar.
+        </div>
+      </div>
+    </div>
+
+    <!-- S2 ITB -->
+    <div class="flex gap-5 reveal">
+      <div class="flex flex-col items-center pt-1">
+        <div class="timeline-dot" style="background:#94a3b8;box-shadow:0 0 10px rgba(148,163,184,.4)"></div>
+        <div class="timeline-line flex-1 mt-2"></div>
+      </div>
+      <div class="pb-10">
+        <div class="text-sand font-semibold mb-1">Institut Teknologi Bandung</div>
+        <div class="text-teal text-sm mb-2">S2 Fast-Track · Geodesi &amp; Geomatika · 2023</div>
+        <div class="text-muted text-sm leading-relaxed">Program fast-track dari S1 ke S2 dalam 1 tahun. Fokus riset pada geodesi fisik dan akurasi model geoid INAGEOID2020. Memperdalam pemahaman tentang metrik akurasi RMSE, MAE, dan standard deviation of residuals.</div>
+      </div>
+    </div>
+
+    <!-- Kemendagri -->
+    <div class="flex gap-5 reveal">
+      <div class="flex flex-col items-center pt-1">
+        <div class="timeline-dot" style="background:#94a3b8;box-shadow:0 0 10px rgba(148,163,184,.4)"></div>
+        <div class="timeline-line flex-1 mt-2"></div>
+      </div>
+      <div class="pb-10">
+        <div class="text-sand font-semibold mb-1">Kementerian Dalam Negeri</div>
+        <div class="text-teal text-sm mb-2">Administrasi Batas Wilayah Desa</div>
+        <div class="text-muted text-sm leading-relaxed">Pengalaman dalam administrasi batas wilayah desa secara nasional. Pemahaman mendalam tentang regulasi, proses verifikasi data, dan koordinasi antar lembaga pemerintah.</div>
+      </div>
+    </div>
+
+    <!-- Konsultan -->
+    <div class="flex gap-5 reveal">
+      <div class="flex flex-col items-center pt-1">
+        <div class="timeline-dot" style="background:#94a3b8;box-shadow:0 0 10px rgba(148,163,184,.4)"></div>
+        <div class="timeline-line flex-1 mt-2" style="opacity:0"></div>
+      </div>
+      <div class="pb-4">
+        <div class="text-sand font-semibold mb-1">Konsultan Pemetaan Swasta</div>
+        <div class="text-teal text-sm mb-2">GIS Specialist · Freelance</div>
+        <div class="text-muted text-sm leading-relaxed">Proyek pemetaan dan analisis geospasial untuk klien swasta. Pengembangan solusi GIS custom, digitasi, dan pengolahan data spasial untuk berbagai sektor.</div>
+      </div>
+    </div>
+
+    <!-- S1 ITB -->
+    <div class="flex gap-5 reveal">
+      <div class="flex flex-col items-center pt-1">
+        <div class="timeline-dot" style="background:#94a3b8;box-shadow:0 0 10px rgba(148,163,184,.4)"></div>
+      </div>
+      <div>
+        <div class="text-sand font-semibold mb-1">Institut Teknologi Bandung</div>
+        <div class="text-teal text-sm mb-2">S1 · Teknik Geodesi &amp; Geomatika · 2022</div>
+        <div class="text-muted text-sm leading-relaxed">Fondasi kuat dalam kalkulus, fisika, sistem koordinat, penginderaan jauh, kartografi, dan sistem informasi geografis. Titik awal perjalanan di dunia geospasial.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="deco-line max-w-6xl mx-auto"></div>
+
+<!-- APLIKASI -->
+<section id="aplikasi" class="max-w-6xl mx-auto px-6 md:px-12 py-24">
+  <div class="sec-label mb-4 reveal">Portofolio Aplikasi</div>
+  <h2 class="font-serif text-4xl md:text-5xl text-sand font-semibold mb-4 reveal reveal-delay-1" style="letter-spacing:-.02em">
+    Web Apps<br>yang Saya Bangun
+  </h2>
+  <p class="text-muted max-w-lg mb-12 reveal reveal-delay-2">Empat aplikasi web yang saya kembangkan untuk kebutuhan keluarga dan produktivitas sehari-hari — dibangun dengan stack gratis: Google Sheets + Apps Script + GitHub Pages.</p>
+
+  <div class="grid md:grid-cols-2 gap-5">
+
+    <!-- Dompet -->
+    <a href="https://a-fauzan.github.io/Dompet/" target="_blank" class="app-card reveal group">
+      <div class="p-6">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:linear-gradient(135deg,#c2683f22,#e38145aa)">
+            <i data-lucide="wallet" class="w-6 h-6" style="color:#e38145"></i>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-muted app-arrow"></i>
+        </div>
+        <div class="text-sand font-semibold text-lg mb-1">Dompet Keluarga</div>
+        <div class="text-muted text-sm mb-4 leading-relaxed">Pencatatan keuangan keluarga dengan grafik pengeluaran & pemasukan, input cepat, riwayat bulanan, dan sinkronisasi real-time via Google Sheets.</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">Keuangan</span>
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">Multi-user</span>
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">Charts</span>
+        </div>
+      </div>
+      <div class="h-1 w-full" style="background:linear-gradient(to right,#c2683f,#e38145)"></div>
+    </a>
+
+    <!-- Bayi -->
+    <a href="#" target="_blank" class="app-card reveal reveal-delay-1 group">
+      <div class="p-6">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:#e11d4822">
+            <i data-lucide="baby" class="w-6 h-6" style="color:#e11d48"></i>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-muted app-arrow"></i>
+        </div>
+        <div class="text-sand font-semibold text-lg mb-1">Tumbuh Kembang Bayi</div>
+        <div class="text-muted text-sm mb-4 leading-relaxed">Monitoring pertumbuhan Shafiyyah & Athiyyah — berat, tinggi, lingkar kepala, grafik kurva, dan jadwal imunisasi 16 vaksin WHO lengkap.</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">Kesehatan Bayi</span>
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">Imunisasi</span>
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">Charts</span>
+        </div>
+      </div>
+      <div class="h-1 w-full" style="background:linear-gradient(to right,#be123c,#e11d48)"></div>
+    </a>
+
+    <!-- Jurnal -->
+    <a href="#" target="_blank" class="app-card reveal reveal-delay-2 group">
+      <div class="p-6">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:#1e40af22">
+            <i data-lucide="notebook-pen" class="w-6 h-6" style="color:#60a5fa"></i>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-muted app-arrow"></i>
+        </div>
+        <div class="text-sand font-semibold text-lg mb-1">Jurnal Kerja BIG</div>
+        <div class="text-muted text-sm mb-4 leading-relaxed">Log aktivitas harian di BIG — kegiatan, durasi, kategori, output. Dashboard distribusi jam kerja per kategori untuk laporan SKP bulanan.</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">Produktivitas</span>
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">SKP</span>
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">Analytics</span>
+        </div>
+      </div>
+      <div class="h-1 w-full" style="background:linear-gradient(to right,#1d4ed8,#60a5fa)"></div>
+    </a>
+
+    <!-- Belajar -->
+    <a href="#" target="_blank" class="app-card reveal reveal-delay-3 group">
+      <div class="p-6">
+        <div class="flex items-start justify-between mb-5">
+          <div class="w-12 h-12 rounded-2xl flex items-center justify-center" style="background:#064e3b22">
+            <i data-lucide="book-open-check" class="w-6 h-6" style="color:#34d399"></i>
+          </div>
+          <i data-lucide="arrow-up-right" class="w-5 h-5 text-muted app-arrow"></i>
+        </div>
+        <div class="text-sand font-semibold text-lg mb-1">Tracker Belajar</div>
+        <div class="text-muted text-sm mb-4 leading-relaxed">Progress 16 minggu kurikulum Python/GIS/Data — streak harian, week grid, kurikulum terstruktur dari Pandas hingga Streamlit &amp; Final Project.</div>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">Python</span>
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">GIS</span>
+          <span class="text-xs border border-white/8 px-2.5 py-1 rounded-full text-muted">16 Minggu</span>
+        </div>
+      </div>
+      <div class="h-1 w-full" style="background:linear-gradient(to right,#065f46,#34d399)"></div>
+    </a>
+
+  </div>
+
+  <!-- Stack Note -->
+  <div class="mt-8 border border-white/6 bg-ink2 rounded-xl px-5 py-4 flex items-center gap-4 reveal">
+    <div class="w-8 h-8 rounded-lg bg-teal/10 flex items-center justify-center flex-shrink-0">
+      <i data-lucide="info" class="w-4 h-4 text-teal"></i>
+    </div>
+    <div class="text-sm text-muted">
+      Semua aplikasi dibangun dengan stack 100% gratis:
+      <span class="text-sand">Google Sheets</span> (database) ·
+      <span class="text-sand">Apps Script</span> (API) ·
+      <span class="text-sand">GitHub Pages</span> (hosting) ·
+      <span class="text-sand">Tailwind CSS + Lucide</span> (UI)
+    </div>
+  </div>
+</section>
+
+<div class="deco-line max-w-6xl mx-auto"></div>
+
+<!-- KONTAK -->
+<section id="kontak" class="max-w-6xl mx-auto px-6 md:px-12 py-24">
+  <div class="grid md:grid-cols-2 gap-16 items-start">
+    <div>
+      <div class="sec-label mb-4 reveal">Kontak</div>
+      <h2 class="font-serif text-4xl md:text-5xl text-sand font-semibold mb-6 reveal reveal-delay-1" style="letter-spacing:-.02em">
+        Mari berkolaborasi<br>
+        <em class="text-teal font-light">bersama.</em>
+      </h2>
+      <p class="text-muted leading-relaxed mb-8 reveal reveal-delay-2">Terbuka untuk project freelance GIS, konsultasi geospasial, dan diskusi seputar Python & data engineering. Jangan ragu untuk menghubungi.</p>
+
+      <div class="space-y-3 reveal reveal-delay-3">
+        <a href="https://github.com/a-fauzan" target="_blank" class="contact-link">
+          <i data-lucide="github" class="w-4 h-4 flex-shrink-0"></i>
+          <span>github.com/a-fauzan</span>
+          <i data-lucide="arrow-up-right" class="w-3 h-3 ml-auto flex-shrink-0"></i>
+        </a>
+        <a href="mailto:fauzan@email.com" class="contact-link">
+          <i data-lucide="mail" class="w-4 h-4 flex-shrink-0"></i>
+          <span>Email langsung</span>
+          <i data-lucide="arrow-up-right" class="w-3 h-3 ml-auto flex-shrink-0"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/a-fauzan" target="_blank" class="contact-link">
+          <i data-lucide="linkedin" class="w-4 h-4 flex-shrink-0"></i>
+          <span>LinkedIn</span>
+          <i data-lucide="arrow-up-right" class="w-3 h-3 ml-auto flex-shrink-0"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal reveal-delay-2">
+      <div class="border border-white/8 bg-ink2 rounded-2xl p-6">
+        <div class="sec-label mb-4">Spesialisasi Freelance</div>
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 py-3 border-b border-white/5">
+            <div class="w-8 h-8 rounded-lg bg-teal/10 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="map" class="w-4 h-4 text-teal"></i>
+            </div>
+            <div>
+              <div class="text-sand text-sm font-medium">Pemetaan & Digitasi</div>
+              <div class="text-muted text-xs">QGIS, ArcGIS, data spasial</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 py-3 border-b border-white/5">
+            <div class="w-8 h-8 rounded-lg bg-teal/10 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="layers" class="w-4 h-4 text-teal"></i>
+            </div>
+            <div>
+              <div class="text-sand text-sm font-medium">Analisis Spasial</div>
+              <div class="text-muted text-xs">GeoPandas, PostGIS, Python</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 py-3 border-b border-white/5">
+            <div class="w-8 h-8 rounded-lg bg-teal/10 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="code-2" class="w-4 h-4 text-teal"></i>
+            </div>
+            <div>
+              <div class="text-sand text-sm font-medium">Automasi GIS</div>
+              <div class="text-muted text-xs">PyQGIS, ArcPy, scripting</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 py-3">
+            <div class="w-8 h-8 rounded-lg bg-teal/10 flex items-center justify-center flex-shrink-0">
+              <i data-lucide="globe-2" class="w-4 h-4 text-teal"></i>
+            </div>
+            <div>
+              <div class="text-sand text-sm font-medium">Web GIS</div>
+              <div class="text-muted text-xs">Folium, Leaflet, interaktif map</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="border-t border-white/5 py-8 px-6 md:px-12">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <div class="font-serif text-sand text-lg">AF.</div>
+    <div class="text-muted text-xs text-center">
+      © 2025 Ahmad Fauzan · Dibangun dengan Tailwind CSS + Lucide Icons · GitHub Pages
+    </div>
+    <div class="flex items-center gap-2 text-xs text-muted">
+      <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></div>
+      Jakarta Selatan
+    </div>
+  </div>
+</footer>
+
+<script>
+// Init Lucide
+lucide.createIcons();
+
+// Mobile menu
+document.getElementById('menu-btn').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.remove('hidden');
+});
+document.getElementById('menu-close').addEventListener('click', closeMobileMenu);
+function closeMobileMenu() {
+  document.getElementById('mobile-menu').classList.add('hidden');
+}
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// Nav active state on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('.nav-link');
+const scrollObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { threshold: 0.5 });
+sections.forEach(s => scrollObserver.observe(s));
+
+// Update app card links — ganti sesuai URL GitHub Pages kamu
+const APP_LINKS = {
+  dompet:  'https://a-fauzan.github.io/Dompet/',
+  bayi:    'https://a-fauzan.github.io/bayi/',
+  jurnal:  'https://a-fauzan.github.io/jurnal/',
+  belajar: 'https://a-fauzan.github.io/belajar/',
+};
+</script>
+</body>
+</html>
